@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="F1 Racer — a browser racing game">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07070d"/>
+      <stop offset="0.55" stop-color="#0d1020"/>
+      <stop offset="1" stop-color="#1a0b12"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16161f"/>
+      <stop offset="1" stop-color="#232333"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3b30"/>
+      <stop offset="1" stop-color="#ffb020"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#aeb6c6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#ff4b2b" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ff4b2b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="check" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#eef0f4"/>
+      <rect x="12" y="12" width="12" height="12" fill="#eef0f4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="url(#glow)"/>
+
+  <!-- speed lines -->
+  <g stroke="url(#hot)" stroke-linecap="round" opacity="0.55">
+    <line x1="735" y1="92" x2="1150" y2="92" stroke-width="2"/>
+    <line x1="820" y1="122" x2="1180" y2="122" stroke-width="1.5" opacity="0.7"/>
+    <line x1="700" y1="152" x2="1120" y2="152" stroke-width="3"/>
+    <line x1="860" y1="184" x2="1180" y2="184" stroke-width="1.5" opacity="0.6"/>
+    <line x1="760" y1="216" x2="1140" y2="216" stroke-width="2" opacity="0.45"/>
+  </g>
+
+  <!-- road -->
+  <path d="M0 268 L1200 238 L1200 340 L0 340 Z" fill="url(#road)"/>
+  <path d="M0 282 L1200 252" stroke="#e7b23a" stroke-width="3" stroke-dasharray="26 22" opacity="0.85"/>
+
+  <!-- checkered strip -->
+  <rect x="0" y="316" width="1200" height="24" fill="url(#check)" opacity="0.9"/>
+
+  <!-- stylised F1 car -->
+  <g transform="translate(690 168)">
+    <ellipse cx="235" cy="118" rx="250" ry="16" fill="#000000" opacity="0.35"/>
+    <path d="M0 84 L70 58 L150 50 L235 44 L340 56 L402 76 L440 92 L440 102 L360 108 L250 110 L120 108 L20 102 Z" fill="url(#car)"/>
+    <path d="M150 50 L205 30 L258 30 L300 48 L235 44 Z" fill="#e9edf5"/>
+    <path d="M205 30 L258 30 L300 48 L245 46 Z" fill="#ff4b2b"/>
+    <rect x="120" y="56" width="56" height="16" rx="6" fill="#0c0d14"/>
+    <rect x="256" y="58" width="52" height="14" rx="6" fill="#0c0d14"/>
+    <path d="M0 84 L-34 72 L-6 96 L-40 96 L2 108 L20 102 Z" fill="#ff4b2b"/>
+    <circle cx="112" cy="108" r="26" fill="#0b0b12"/>
+    <circle cx="112" cy="108" r="13" fill="#5a6070"/>
+    <circle cx="344" cy="108" r="28" fill="#0b0b12"/>
+    <circle cx="344" cy="108" r="14" fill="#5a6070"/>
+    <path d="M214 46 L232 22 L246 22 L236 46 Z" fill="#ffb020"/>
+  </g>
+
+  <!-- title -->
+  <text x="72" y="150" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="86" font-weight="800" letter-spacing="2">F1 RACER</text>
+  <text x="76" y="194" fill="#ff8a5c" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="7">ONE LAP. NO MERCY.</text>
+  <text x="78" y="232" fill="#9aa3b5" font-family="Segoe UI, Arial, sans-serif" font-size="19">Real 3D circuits in one browser tab — garage, six maps, drift, ghosts.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="78" y="256" width="112" height="34" rx="17" fill="#ff4b2b"/>
+    <text x="134" y="278" fill="#0b0b12" text-anchor="middle">WEBGL</text>
+    <rect x="200" y="256" width="112" height="34" rx="17" fill="#242838"/>
+    <text x="256" y="278" fill="#dbe2f0" text-anchor="middle">6 TRACKS</text>
+    <rect x="322" y="256" width="104" height="34" rx="17" fill="#242838"/>
+    <text x="374" y="278" fill="#dbe2f0" text-anchor="middle">5 CARS</text>
+    <rect x="436" y="256" width="156" height="34" rx="17" fill="#242838"/>
+    <text x="514" y="278" fill="#dbe2f0" text-anchor="middle">MOBILE READY</text>
+  </g>
+</svg>

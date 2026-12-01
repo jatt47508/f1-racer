@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    width=device-width       → phone: use real screen width, not fake 980px desktop width
+    initial-scale=1.0        → no auto-zoom by default
+    user-scalable=no         → block pinch-zoom while racing
+    viewport-fit=cover       → draw under the notch / rounded corners (iPhone)
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+  <!-- these 4 rules are your "no accidental browser gestures during racing" spec -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0b12">
+
+  <title>Racer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!--
+    THE GAME SCREEN
+    1) <canvas>   = where every frame is drawn (we never put HTML "on top" of it)
+    2) touchpad   = the touch overlay for thumbs — invisible to keyboard players
+    3) HUD        = text labels (speed, lap, rank) as simple HTML, not canvas text
+  -->
+  <div id="stage">
+    <canvas id="game"></canvas>
+
+    <div id="startScreen">
+      <div id="garage">
+        <div id="garageTop">
+          <div id="garageTitle">F1 RACER</div>
+          <div id="garageCoinWrap">
+            <span id="garageCoins">0</span>
+            <span class="coinLabel">¢ COINS</span>
+          </div>
+        </div>
+        <div id="bestLine">BEST: --:--.-</div>
+
+        <div id="mapRow"></div>
+
+        <div id="carRow"></div>
+
+        <div id="carDetail">
+          <div id="carThumbBig"></div>
+          <div id="carDetailMain">
+            <div id="carDetailName">—</div>
+            <div id="carDetailTag">—</div>
+            <div id="carDetailDesc">—</div>
+          </div>
+          <div id="carStats"></div>
+          <div id="carAction">
+            <button id="unlockBtn" style="display:none">UNLOCK</button>
+            <div id="selectedTag">SELECTED · RETURN TO MENU</div>
+          </div>
+        </div>
+
+        <div id="garageActions">
+          <button id="playBtn">▶ PLAY</button>
+          <button id="roomBtn" class="secondary">+ CREATE ROOM</button>
+          <button id="adminBtn" class="ghost">admin</button>
+        </div>
+        <div id="startHint">W accelerate · S brake · A/D steer · Space drift · T theme · R restart · Esc pause</div>
+      </div>
+    </div>
+
+    <!-- PAUSE / STOP — Esc or the ⏸ button during a race -->
+    <div id="pauseMenu">
+      <div id="pauseCard">
+        <div id="pauseTitle">PAUSED</div>
+        <button id="resumeBtn">RESUME</button>
+        <button id="restartBtn">RESTART</button>
+        <button id="stopBtn">STOP</button>
+        <div id="pauseHint">R restart · Esc resume · M mute</div>
+      </div>
+    </div>
+    <div id="countdown"></div>
+    <div id="toast"></div>
+    <div id="hud">
+      <div id="f1box">
+        <div class="f1row"><span class="f1lab">TIME:</span><span id="time">0:00.0</span></div>
+        <div class="f1row"><span class="f1lab">LAP:</span><span id="laps">1</span></div>
+        <div class="f1row"><span class="f1lab">POS:</span><span id="rank">1/1</span></div>
+        <div class="f1row"><span class="f1lab">BEST:</span><span id="best">--:--.-</span></div>
+      </div>
+      <div id="drivers">
+        <div id="drv1">Driver1</div>
+        <div id="drv2">Jatin</div>
+      </div>
+      <div id="speedo">
+        <div id="gear">1</div>
+        <div id="speed">0</div>
+        <div class="kph">KPH</div>
+      </div>
+      <div id="driftTag"></div>
+      <div id="driftBox">
+        <div class="dLab">DRIFT</div>
+        <div id="driftPts">0</div>
+        <div id="driftChain"></div>
+      </div>
+      <button id="pauseBtn">⏸</button>
+    </div>
+
+    <!--
+      TOUCH CONTROLS
+      Each button = <div> with data-key. input.js listens for touch on these.
+      data-key maps to the linker: accel / brake / left / right / handbrake
+    -->
+    <div id="touchpad">
+      <div id="steerL" class="tc-btn" data-key="left">◄</div>
+      <div id="steerR" class="tc-btn" data-key="right">►</div>
+      <div id="hand"   class="tc-btn" data-key="handbrake">H</div>
+      <div id="brake"  class="tc-btn" data-key="brake">R</div>
+      <div id="accel"  class="tc-btn" data-key="accel">▶</div>
+    </div>
+  </div>
+
+  <!--
+    SCRIPTS LOADED IN DEPENDENCY ORDER.
+    Each file is only *defined* here; it actually runs when the browser
+    reaches its line. Order matters: game.js needs the others loaded first.
+    "defer" runs each script after the HTML is parsed, still in order.
+  -->
+  <script src="three.min.js" defer></script>
+  <script src="input.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="car.js" defer></script>
+  <script src="map.js" defer></script>
+  <script src="cars.js" defer></script>
+  <script src="renderer.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
