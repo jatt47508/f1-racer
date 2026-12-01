@@ -20,6 +20,8 @@ Six tracks. Five cars. A garage full of things you cannot afford yet. One lap to
 
 ## 🏁 The pitch
 
+https://jatt47508.github.io/f1-racer/
+
 You start with a **BAGGER** — slow, honest, and completely unbothered by your
 ambitions. Finish races, bank coins, unlock the **WOLF**, the **STRIKE**, the
 **GHOST**, and eventually the **TITAN**. Every car changes how the car behaves,
